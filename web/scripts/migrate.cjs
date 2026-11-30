@@ -161,8 +161,7 @@ const config =
 
 
       await conn.query(
-        `INSERT INTO
-           schema_migrations (
+        `INSERT IGNORE INTO schema_migrations (
              version
            )
          VALUES (?)`,

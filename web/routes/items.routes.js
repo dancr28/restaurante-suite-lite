@@ -725,4 +725,15 @@ router.get('/exportar-csv', async (req, res) => {
   }
 });
 
+
+router.get('/datos-completos', async (req, res) => {
+  try {
+    const [productos] = await db.query('SELECT p.*, c.nombre AS categoria_nombre, c.color AS categoria_color FROM productos p LEFT JOIN categorias c ON p.categoria_id = c.id WHERE p.activo = TRUE ORDER BY p.nombre ASC');
+    const [categorias] = await db.query('SELECT * FROM categorias WHERE activo = TRUE ORDER BY orden ASC, nombre ASC');
+    res.json({ productos, categorias });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 module.exports = router;

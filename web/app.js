@@ -6,6 +6,10 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.get('/', (req, res) => {
+  res.redirect('/pos.html');
+});
+
 // Carga de Rutas Principales del Punto de Venta
 app.use('/api/pos', require('./routes/pos.routes'));
 app.use('/api/items', require('./routes/items.routes'));
