@@ -85,7 +85,7 @@ let comandaLocal = [];
 let comandaInicialSnapshot = [];
 let platoActual = 1;
 let productoEnModal = null;
-let itemEditandoIndex = null;
+let itemEditarandoIndex = null;
 let varianteSeleccionada = null;
 let modificadoresSeleccionados = [];
 let pedidoEnDespacho = null;
@@ -274,7 +274,7 @@ function mostrarAlertaImpresionPoint(job) {
 
   const kindLabels = {
     kitchen: 'Comanda',
-    cancel: 'Cancelación',
+    cancel: 'Cancelaración',
   };
 
   const kind =
@@ -443,7 +443,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       zonaActual = 'delivery';
       await cargarDatos();
       cambiarZona('delivery');
-      iniciarSyncContinua();
+      iniciarSincronizarContinua();
       iniciarMonitorImpresionPoint();
       return;
     }
@@ -453,13 +453,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (turnoValido) {
     await cargarDatos();
     cambiarZona('salon');
-    iniciarSyncContinua();
+    iniciarSincronizarContinua();
     iniciarMonitorImpresionPoint();
   }
 });
 
 function aplicarRestriccionesRol() {
-  const esMesero = !window.restaurantSettings?.permissions.charge;
+  const esMesero = !window.restaurantConfiguración?.permissions.charge;
 
   document.querySelectorAll('.btn-action-cobrar').forEach((btn) => {
     btn.style.display = esMesero ? 'none' : 'inline-block';
@@ -467,11 +467,11 @@ function aplicarRestriccionesRol() {
 
   const optCajon = document.getElementById('opt-open-cashdrawer');
   if (optCajon) {
-    optCajon.style.display = window.restaurantSettings?.permissions.drawer ? 'flex' : 'none';
+    optCajon.style.display = window.restaurantConfiguración?.permissions.drawer ? 'flex' : 'none';
   }
 }
 
-function iniciarSyncContinua() {
+function iniciarSincronizarContinua() {
   if (syncTimer) clearInterval(syncTimer);
   syncTimer = setInterval(async () => {
     try {
@@ -489,7 +489,7 @@ function iniciarSyncContinua() {
         }
       }
     } catch (e) {}
-  }, window.restaurantSettings?.pos.syncMs ?? 1500);
+  }, window.restaurantConfiguración?.pos.syncMs ?? 1500);
 }
 
 function toggleMenuOpciones() {
@@ -500,29 +500,29 @@ function toggleMenuOpciones() {
   const optBill = document.getElementById('opt-print-bill');
   const optReprint = document.getElementById('opt-reprint-order');
   const optReprintReceipt = document.getElementById('opt-reprint-receipt');
-  const optEdit = document.getElementById('opt-edit-ticket');
+  const optEditar = document.getElementById('opt-edit-ticket');
   const optSplit = document.getElementById('opt-split-ticket');
   const optMove = document.getElementById('opt-move-ticket');
   const optAsignar = document.getElementById('opt-asignar-ticket');
   const optCajon = document.getElementById('opt-open-cashdrawer');
 
   const enComandero = !!pedidoActivo;
-  const esMesero = !window.restaurantSettings?.permissions.charge;
+  const esMesero = !window.restaurantConfiguración?.permissions.charge;
 
   if (optClear)
     optClear.style.display =
-      enComandero && window.restaurantSettings?.permissions.cancel ? 'flex' : 'none';
+      enComandero && window.restaurantConfiguración?.permissions.cancel ? 'flex' : 'none';
   if (optBill) optBill.style.display = enComandero ? 'flex' : 'none';
-  if (optReprint) optReprint.style.display = enComandero && window.restaurantSettings?.permissions.ticketReprint ? 'flex' : 'none';
-  if (optReprintReceipt) optReprintReceipt.style.display = enComandero && window.restaurantSettings?.permissions.ticketReprint ? 'flex' : 'none';
-  if (optEdit) optEdit.style.display = enComandero ? 'flex' : 'none';
+  if (optReprint) optReprint.style.display = enComandero && window.restaurantConfiguración?.permissions.ticketReprint ? 'flex' : 'none';
+  if (optReprintReceipt) optReprintReceipt.style.display = enComandero && window.restaurantConfiguración?.permissions.ticketReprint ? 'flex' : 'none';
+  if (optEditar) optEditar.style.display = enComandero ? 'flex' : 'none';
   if (optSplit) optSplit.style.display = enComandero ? 'flex' : 'none';
   if (optMove) optMove.style.display = enComandero ? 'flex' : 'none';
   if (optAsignar)
     optAsignar.style.display =
       enComandero && usuarioSesion && usuarioSesion.rol === 'admin' ? 'flex' : 'none';
   if (optCajon)
-    optCajon.style.display = window.restaurantSettings?.permissions.drawer ? 'flex' : 'none';
+    optCajon.style.display = window.restaurantConfiguración?.permissions.drawer ? 'flex' : 'none';
 
   if (menu && backdrop) {
     menu.classList.toggle('open');
@@ -635,11 +635,11 @@ function renderPlanoSalon() {
         box.style.borderStyle = 'dashed';
       }
 
-      if (pedidoMesa?.created_at && window.restaurantSettings?.orders) {
+      if (pedidoMesa?.created_at && window.restaurantConfiguración?.orders) {
         const minutes = (Date.now() - new Date(pedidoMesa.created_at).getTime()) / 60000;
-        if (minutes >= window.restaurantSettings.orders.criticalMinutes)
+        if (minutes >= window.restaurantConfiguración.orders.criticalMinutes)
           box.style.outline = '3px solid #ef6464';
-        else if (minutes >= window.restaurantSettings.orders.warningMinutes)
+        else if (minutes >= window.restaurantConfiguración.orders.warningMinutes)
           box.style.outline = '3px solid #e4b34b';
       }
       box.onclick = () => {
@@ -738,7 +738,7 @@ function renderPedidosEspeciales() {
     return;
   }
 
-  const esMesero = !window.restaurantSettings?.permissions.charge;
+  const esMesero = !window.restaurantConfiguración?.permissions.charge;
 
   pedidos.forEach((p) => {
     const card = document.createElement('div');
@@ -993,11 +993,11 @@ function renderProductos() {
 
 function abrirModalConfigurarProducto(prod, editIndex = null) {
   productoEnModal = prod;
-  itemEditandoIndex = editIndex;
+  itemEditarandoIndex = editIndex;
   varianteSeleccionada = null;
   modificadoresSeleccionados = [];
 
-  const itemEdit = editIndex !== null ? comandaLocal[editIndex] : null;
+  const itemEditar = editIndex !== null ? comandaLocal[editIndex] : null;
 
   document.getElementById('m-prod-nombre').innerText = prod.nombre;
 
@@ -1011,15 +1011,15 @@ function abrirModalConfigurarProducto(prod, editIndex = null) {
     const customInp = document.getElementById('m-prod-precio-custom');
     const customNameInp = document.getElementById('m-prod-nombre-custom');
 
-    if (customInp) customInp.value = itemEdit ? itemEdit.precio_unitario : '';
-    if (customNameInp) customNameInp.value = itemEdit ? itemEdit.nombre : prod.nombre;
+    if (customInp) customInp.value = itemEditar ? itemEditar.precio_unitario : '';
+    if (customNameInp) customNameInp.value = itemEditar ? itemEditar.nombre : prod.nombre;
   } else {
     displayPrecio.innerText = `$${Number(prod.precio).toFixed(2)}`;
     if (boxCustomPrecio) boxCustomPrecio.style.display = 'none';
   }
 
-  document.getElementById('m-prod-qty').innerText = itemEdit ? itemEdit.cantidad || 1 : '1';
-  document.getElementById('m-prod-notas').value = itemEdit ? itemEdit.notas || '' : '';
+  document.getElementById('m-prod-qty').innerText = itemEditar ? itemEditar.cantidad || 1 : '1';
+  document.getElementById('m-prod-notas').value = itemEditar ? itemEditar.notas || '' : '';
 
   const btnEliminar = document.getElementById('btn-eliminar-item-modal');
   if (btnEliminar) btnEliminar.style.display = editIndex !== null ? 'inline-flex' : 'none';
@@ -1033,8 +1033,8 @@ function abrirModalConfigurarProducto(prod, editIndex = null) {
     varSec.style.display = 'block';
 
     let variantePreviaNombre = null;
-    if (itemEdit && itemEdit.nombre) {
-      const match = itemEdit.nombre.match(/\(([^)]+)\)/);
+    if (itemEditar && itemEditar.nombre) {
+      const match = itemEditar.nombre.match(/\(([^)]+)\)/);
       if (match) variantePreviaNombre = match[1].trim();
     }
 
@@ -1072,8 +1072,8 @@ function abrirModalConfigurarProducto(prod, editIndex = null) {
   );
 
   const modsPreviosArray =
-    itemEdit && itemEdit.modificadores
-      ? itemEdit.modificadores.split(',').map((m) => m.trim().toLowerCase())
+    itemEditar && itemEditar.modificadores
+      ? itemEditar.modificadores.split(',').map((m) => m.trim().toLowerCase())
       : [];
 
   if (modificadoresFiltrados.length > 0) {
@@ -1221,8 +1221,8 @@ function confirmarAgregarProducto() {
 
   const item = {
     kds_line_id:
-      itemEditandoIndex !== null
-        ? comandaLocal[itemEditandoIndex].kds_line_id || generarKdsLineId()
+      itemEditarandoIndex !== null
+        ? comandaLocal[itemEditarandoIndex].kds_line_id || generarKdsLineId()
         : generarKdsLineId(),
 
     producto_id: productoEnModal.id,
@@ -1231,8 +1231,8 @@ function confirmarAgregarProducto() {
     cantidad: qty,
 
     numero_plato:
-      itemEditandoIndex !== null
-        ? comandaLocal[itemEditandoIndex].numero_plato || platoActual
+      itemEditarandoIndex !== null
+        ? comandaLocal[itemEditarandoIndex].numero_plato || platoActual
         : platoActual,
 
     modificadores: modsNombres.join(', '),
@@ -1240,8 +1240,8 @@ function confirmarAgregarProducto() {
     es_variable: esPrecioVariable,
   };
 
-  if (itemEditandoIndex !== null) {
-    comandaLocal[itemEditandoIndex] = item;
+  if (itemEditarandoIndex !== null) {
+    comandaLocal[itemEditarandoIndex] = item;
   } else {
     comandaLocal.push(item);
   }
@@ -1253,9 +1253,9 @@ function confirmarAgregarProducto() {
 }
 
 function eliminarProductoDeComanda() {
-  if (window.restaurantSettings?.pos.confirmRemove && !confirm('¿Quitar este producto?')) return;
-  if (itemEditandoIndex !== null) {
-    comandaLocal.splice(itemEditandoIndex, 1);
+  if (window.restaurantConfiguración?.pos.confirmRemove && !confirm('¿Quitar este producto?')) return;
+  if (itemEditarandoIndex !== null) {
+    comandaLocal.splice(itemEditarandoIndex, 1);
     cerrarModalProducto();
     renderTicketBody();
   }
@@ -1472,16 +1472,16 @@ let pointFinalizando = false;
 
 function permisoMetodoCobro(metodo) {
   const p =
-    window.restaurantSettings?.permissions || {};
+    window.restaurantConfiguración?.permissions || {};
 
   if (!p.charge)
     return false;
 
   const mapa = {
-    efectivo: 'chargeCash',
-    transferencia: 'chargeTransfer',
+    efectivo: 'chargeEfectivo',
+    transferencia: 'chargeTransferencia',
     // MP5_MANUAL_CARD_PERMISSION_UI_V1
-    tarjeta_manual: 'chargeCard',
+    tarjeta_manual: 'chargeTarjeta',
     tarjeta: 'chargePoint'
   };
 
@@ -1554,7 +1554,7 @@ function aplicarPermisosMetodosCobro() {
 
   if (split) {
     split.style.display =
-      window.restaurantSettings
+      window.restaurantConfiguración
         ?.permissions
         ?.chargeMixed === true
         ? ''
@@ -2333,12 +2333,12 @@ function actualizarModalPoint(op) {
 
   /*
    * MP-4B:
-   * mostrar/ocultar Cancelar según
-   * estado y permiso pointCancel.
+   * mostrar/ocultar Cancelarar según
+   * estado y permiso pointCancelar.
    */
   setTimeout(
     () =>
-      actualizarBotonCancelarPointV2(
+      actualizarBotonCancelararPointV2(
         op
       ),
     0
@@ -3412,7 +3412,7 @@ async function restaurarOperacionPointPedido(
  * MODAL EXCLUSIVO PARA COBRO CON TARJETA
  * ============================================================ */
 
-let pointCancelando = false;
+let pointCancelarando = false;
 
 
 function asegurarModalPreparacionPoint() {
@@ -3962,7 +3962,7 @@ async function enviarCobroPointDesdeModal() {
  * BOTON CANCELAR EN MODAL DE ESTADO
  * ------------------------------------------------------------ */
 
-function asegurarBotonCancelarPointV2() {
+function asegurarBotonCancelararPointV2() {
   const modal =
     asegurarModalPoint();
 
@@ -4008,7 +4008,7 @@ function asegurarBotonCancelarPointV2() {
   ].join(';');
 
   btn.innerHTML =
-    '<span class="material-icons-round" style="font-size:17px;vertical-align:middle;margin-right:4px">cancel</span>Cancelar cobro';
+    '<span class="material-icons-round" style="font-size:17px;vertical-align:middle;margin-right:4px">cancel</span>Cancelarar cobro';
 
   btn.onclick =
     cancelarCobroPoint;
@@ -4022,19 +4022,19 @@ function asegurarBotonCancelarPointV2() {
 }
 
 
-function actualizarBotonCancelarPointV2(
+function actualizarBotonCancelararPointV2(
   op
 ) {
   const btn =
-    asegurarBotonCancelarPointV2();
+    asegurarBotonCancelararPointV2();
 
   if (!btn)
     return;
 
   const permitido =
-    window.restaurantSettings
+    window.restaurantConfiguración
       ?.permissions
-      ?.pointCancel === true;
+      ?.pointCancelar === true;
 
   const cancelable =
     [
@@ -4052,12 +4052,12 @@ function actualizarBotonCancelarPointV2(
       : 'none';
 
   btn.disabled =
-    pointCancelando;
+    pointCancelarando;
 }
 
 
 async function cancelarCobroPoint() {
-  if (pointCancelando)
+  if (pointCancelarando)
     return;
 
   const op =
@@ -4069,9 +4069,9 @@ async function cancelarCobroPoint() {
     );
 
   if (
-    window.restaurantSettings
+    window.restaurantConfiguración
       ?.permissions
-      ?.pointCancel !== true
+      ?.pointCancelar !== true
   ) {
     return alert(
       '⛔ No tienes permiso para cancelar cobros Point.'
@@ -4080,7 +4080,7 @@ async function cancelarCobroPoint() {
 
   const ok =
     confirm(
-      '¿Cancelar este cobro con tarjeta?\n\n' +
+      '¿Cancelarar este cobro con tarjeta?\n\n' +
       'La cuenta NO se marcará como pagada. ' +
       'Restaurant Suite verificará la cancelación con Mercado Pago antes de permitir otro intento.'
     );
@@ -4088,15 +4088,15 @@ async function cancelarCobroPoint() {
   if (!ok)
     return;
 
-  pointCancelando = true;
+  pointCancelarando = true;
 
   const btn =
-    asegurarBotonCancelarPointV2();
+    asegurarBotonCancelararPointV2();
 
   if (btn) {
     btn.disabled = true;
     btn.textContent =
-      'Cancelando...';
+      'Cancelarando...';
   }
 
   const message =
@@ -4192,22 +4192,22 @@ async function cancelarCobroPoint() {
     }
 
   } finally {
-    pointCancelando = false;
+    pointCancelarando = false;
 
     if (btn) {
       btn.disabled = false;
       btn.innerHTML =
-        '<span class="material-icons-round" style="font-size:17px;vertical-align:middle;margin-right:4px">cancel</span>Cancelar cobro';
+        '<span class="material-icons-round" style="font-size:17px;vertical-align:middle;margin-right:4px">cancel</span>Cancelarar cobro';
     }
 
-    actualizarBotonCancelarPointV2(
+    actualizarBotonCancelararPointV2(
       pointOperacionActual
     );
   }
 }
 
 function abrirModalCobro() {
-  if (!window.restaurantSettings?.permissions.charge) {
+  if (!window.restaurantConfiguración?.permissions.charge) {
     return alert('⛔ Función restringida:\nLos meseros no tienen permisos para realizar cobros.');
   }
 
@@ -4243,10 +4243,10 @@ function abrirModalCobro() {
   document.getElementById('btn-toggle-split-pay').innerText = 'Dividir Pago (Mixto)';
   document.getElementById('btn-ejecutar-cobro-main').innerText = 'CONTINUAR';
 
-  const btnCash = document.getElementById('btn-pay-cash');
-  if (btnCash) {
+  const btnEfectivo = document.getElementById('btn-pay-cash');
+  if (btnEfectivo) {
     document.querySelectorAll('#modal-cobro .cat-btn').forEach((b) => b.classList.remove('active'));
-    btnCash.classList.add('active');
+    btnEfectivo.classList.add('active');
     document.getElementById('box-cobro-efectivo').style.display = 'block';
   }
 
@@ -4323,7 +4323,7 @@ function actualizarPantallaCobroRestante() {
 }
 
 function abrirCobroPedidoDirecto(pedidoId) {
-  if (!window.restaurantSettings?.permissions.charge) {
+  if (!window.restaurantConfiguración?.permissions.charge) {
     return alert('⛔ Función restringida:\nLos meseros no tienen permisos para realizar cobros.');
   }
 
@@ -4557,7 +4557,7 @@ function cerrarConfirmacionCobro() {
 }
 
 async function ejecutarLiquidacionTotalSplitPayment(options = {}) {
-  if (window.restaurantSettings?.pos.confirmCharge && !confirm('¿Confirmar el cobro de la cuenta?'))
+  if (window.restaurantConfiguración?.pos.confirmCharge && !confirm('¿Confirmar el cobro de la cuenta?'))
     return;
   const imprimirTicket = document.getElementById('chk-imprimir-recibo-cobro').checked;
   const metodoFinal =
@@ -4673,11 +4673,11 @@ function transferirItemASplitDestino(idx) {
   if (!it) return;
 
   if (it.cantidad > 1) {
-    const cantTransferir =
+    const cantTransferenciair =
       parseFloat(
         prompt(`¿Cuántos de los ${it.cantidad}x ${it.nombre} deseas pasar al sub-ticket?`, '1'),
       ) || 1;
-    const cantValida = Math.min(it.cantidad, Math.max(0.1, cantTransferir));
+    const cantValida = Math.min(it.cantidad, Math.max(0.1, cantTransferenciair));
 
     it.cantidad -= cantValida;
     const nuevoDest = { ...it, cantidad: cantValida };
@@ -4726,7 +4726,7 @@ async function guardarSubTicketSeparado() {
   await cargarDatos();
 }
 async function ejecutarCobroSubTicketInmediato() {
-  if (!window.restaurantSettings?.permissions.charge) return alert('Tu rol no puede cobrar');
+  if (!window.restaurantConfiguración?.permissions.charge) return alert('Tu rol no puede cobrar');
   const pedido = await dividirCuentaServidor();
   if (!pedido) return;
   document.getElementById('modal-split-ticket').style.display = 'none';
@@ -4761,7 +4761,7 @@ async function limpiarComandaActual() {
 
 async function reimprimirTicketCliente() {
   if (!pedidoActivo || !pedidoActivo.id) return alert('El pedido debe estar guardado primero.');
-  if (!window.restaurantSettings?.permissions.ticketReprint)
+  if (!window.restaurantConfiguración?.permissions.ticketReprint)
     return alert('Tu rol no tiene permiso para reimprimir tickets.');
   const res = await fetch('/api/pos/reimprimir-ticket', {
     method: 'POST',
@@ -4783,7 +4783,7 @@ async function reimprimirComandaCocina() {
   if (res.ok) alert('Comanda enviada a cocina.');
 }
 
-function abrirModalEditarTicket() {
+function abrirModalEditararTicket() {
   if (!pedidoActivo) return;
   document.getElementById('edit-ticket-cliente').value = pedidoActivo.cliente_nombre || '';
   document.getElementById('edit-ticket-notas').value = pedidoActivo.referencias_entrega || '';
@@ -4877,7 +4877,7 @@ async function ejecutarMoverMesa() {
 }
 
 async function abrirCajonDirecto() {
-  if (!window.restaurantSettings?.permissions.drawer) {
+  if (!window.restaurantConfiguración?.permissions.drawer) {
     return;
   }
   await fetch('/api/pos/abrir-cajon', { method: 'POST' });

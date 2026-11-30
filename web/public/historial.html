@@ -70,7 +70,7 @@
           >
         </div>
         <a
-          href="/admin.html"
+          href="/historial.html"
           class="md-btn md-btn-outlined"
           style="width: auto; padding: 6px 12px; margin: 0; font-size: 0.8rem"
           >Volver al Panel</a
@@ -121,7 +121,7 @@
       // Validar sesión de Dann
       const adminSession = JSON.parse(sessionStorage.getItem('admin_session') || 'null');
       if (!adminSession) {
-        window.location.href = '/admin.html';
+        window.location.href = '/historial.html';
       }
 
       async function inicializar() {

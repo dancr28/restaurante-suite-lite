@@ -1,8 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
-  cargarMetricasDashboard('todo');
+  cargarMetricasPanel Principal('todo');
 });
 
-async function cargarMetricasDashboard(rango = 'todo') {
+async function cargarMetricasPanel Principal(rango = 'todo') {
   try {
     const res = await fetch(`/api/dashboard/metricas?rango=${rango}`);
     const data = await res.json();

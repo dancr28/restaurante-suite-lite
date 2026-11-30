@@ -1,21 +1,21 @@
 'use strict';
 
 /* PRINT_CATEGORY_SELECTOR_D3B */
-let printingCategories = [];
+let printingCategorías = [];
 
-async function loadPrintingCategories() {
+async function loadPrintingCategorías() {
   const result = await api('/api/items/categorias');
 
   if (Array.isArray(result)) {
-    printingCategories = result;
+    printingCategorías = result;
   } else if (Array.isArray(result?.categorias)) {
-    printingCategories = result.categorias;
+    printingCategorías = result.categorias;
   } else {
     throw Error('Respuesta de categorías no reconocida');
   }
 }
 
-let settingsSavedSnapshot = null;
+let settingsGuardardSnapshot = null;
 let state;
 const $ = (id) => document.getElementById(id);
 function el(tag, text, cls) {
@@ -70,12 +70,12 @@ function action(label, fn, cls = 'secondary') {
   });
   return b;
 }
-function field(parent, label, value, onChange, type = 'text') {
+function field(parent, label, value, onCambio, type = 'text') {
   const l = el('label', label),
     input = el('input');
   input.type = type;
   input.value = value ?? '';
-  input.addEventListener('input', () => onChange(input.value));
+  input.addEventListener('input', () => onCambio(input.value));
   l.append(input);
   parent.append(l);
   return input;
@@ -486,7 +486,7 @@ let pointPrinterTerminals = [];
 
       const kinds = {
         kitchen: 'Comandas',
-        cancel: 'Cancelaciones',
+        cancel: 'Cancelaraciones',
         receipt: 'Recibos',
         prebill: 'Precuentas',
         refund: 'Reembolsos',
@@ -560,13 +560,13 @@ let pointPrinterTerminals = [];
           p.category_ids = [];
         }
 
-        if (!printingCategories.length) {
+        if (!printingCategorías.length) {
           categoryBox.append(
             el('p', 'No hay categorías disponibles.', 'muted')
           );
         }
 
-        for (const category of printingCategories) {
+        for (const category of printingCategorías) {
           const categoryId = Number(category.id);
 
           if (!Number.isSafeInteger(categoryId) || categoryId <= 0) {
@@ -825,7 +825,7 @@ async function save() {
   delete state.whatsapp.timeZone;
 
   const baseline =
-    settingsSavedSnapshot ||
+    settingsGuardardSnapshot ||
     {};
 
   const moduleNames = [
@@ -896,12 +896,12 @@ async function save() {
       state.payrollRevision;
   }
 
-  const hasChanges =
+  const hasCambios =
     changedModules.length > 0 ||
     payload.printers !== undefined ||
     payload.screens !== undefined;
 
-  if (!hasChanges) {
+  if (!hasCambios) {
     window.dispatchEvent(
       new CustomEvent(
         'settings-saved',
@@ -922,7 +922,7 @@ async function save() {
       payload,
     );
 
-  settingsSavedSnapshot =
+  settingsGuardardSnapshot =
     structuredClone(state);
 
   window.dispatchEvent(
@@ -950,7 +950,7 @@ async function jobs() {
   const kindLabel = (kind) => {
     const labels = {
       kitchen: 'Comanda',
-      cancel: 'Cancelación',
+      cancel: 'Cancelaración',
       receipt: 'Cuenta',
       prebill: 'Precuenta',
       refund: 'Reembolso',
@@ -1291,9 +1291,9 @@ async function incoming() {
         await jobs();
       }),
       action(
-        'Cancelar y devolver stock',
+        'Cancelarar y devolver stock',
         async () => {
-          if (!confirm('¿Cancelar este pedido?')) return;
+          if (!confirm('¿Cancelarar este pedido?')) return;
           await api('/api/pos/vaciar-comanda', 'POST', { pedido_id: p.id });
           await incoming();
         },
@@ -1372,10 +1372,10 @@ async function biometricStatus() {
   }
 }
 
-const kdsPendingSaves = new Map();
+const kdsPendienteGuardars = new Map();
 
 
-function updateKdsSaveCenter() {
+function updateKdsGuardarCenter() {
 
   const center =
     $('kds-save-center');
@@ -1397,7 +1397,7 @@ function updateKdsSaveCenter() {
 
 
   const total =
-    kdsPendingSaves.size;
+    kdsPendienteGuardars.size;
 
 
   center.classList.toggle(
@@ -1442,13 +1442,13 @@ function updateKdsSaveCenter() {
 }
 
 
-function markKdsPending(
+function markKdsPendiente(
   key,
   saveFunction,
   card,
 ) {
 
-  kdsPendingSaves.set(
+  kdsPendienteGuardars.set(
     key,
     saveFunction,
   );
@@ -1476,7 +1476,7 @@ function markKdsPending(
           'badge kds-pending-badge',
         );
 
-      badge.dataset.kdsPending =
+      badge.dataset.kdsPendiente =
         '1';
 
 
@@ -1495,16 +1495,16 @@ function markKdsPending(
   }
 
 
-  updateKdsSaveCenter();
+  updateKdsGuardarCenter();
 }
 
 
-function clearKdsPending(
+function clearKdsPendiente(
   key,
   card,
 ) {
 
-  kdsPendingSaves.delete(
+  kdsPendienteGuardars.delete(
     key,
   );
 
@@ -1528,15 +1528,15 @@ function clearKdsPending(
   }
 
 
-  updateKdsSaveCenter();
+  updateKdsGuardarCenter();
 }
 
 
-async function saveAllKdsPending() {
+async function saveAllKdsPendiente() {
 
-  if (!kdsPendingSaves.size) {
+  if (!kdsPendienteGuardars.size) {
 
-    updateKdsSaveCenter();
+    updateKdsGuardarCenter();
 
     notice(
       'Todo está guardado.',
@@ -1567,7 +1567,7 @@ async function saveAllKdsPending() {
    */
   const entries =
     Array.from(
-      kdsPendingSaves.entries(),
+      kdsPendienteGuardars.entries(),
     );
 
 
@@ -1584,7 +1584,7 @@ async function saveAllKdsPending() {
   ) {
 
     if (
-      !kdsPendingSaves.has(
+      !kdsPendienteGuardars.has(
         key,
       )
     ) {
@@ -1609,7 +1609,7 @@ async function saveAllKdsPending() {
       );
 
 
-      updateKdsSaveCenter();
+      updateKdsGuardarCenter();
 
 
       notice(
@@ -1634,7 +1634,7 @@ async function saveAllKdsPending() {
   ]);
 
 
-  updateKdsSaveCenter();
+  updateKdsGuardarCenter();
 
 
   notice(
@@ -1645,7 +1645,7 @@ async function saveAllKdsPending() {
 
 let kdsScreens = [];
 let kdsGroups = [];
-let kdsCategories = [];
+let kdsCategorías = [];
 
 let kdsPreparationOptions = {
   groups: [],
@@ -2158,7 +2158,7 @@ function drawKdsPreparationRules() {
 
     toolbar.append(
       action(
-        'Editar',
+        'Editarar',
         () =>
           openKdsRuleDialog(
             rule,
@@ -2365,7 +2365,7 @@ async function loadKdsGroups() {
 
   kdsGroups = Array.isArray(data.groups) ? data.groups : [];
 
-  kdsCategories = Array.isArray(data.categories) ? data.categories : [];
+  kdsCategorías = Array.isArray(data.categories) ? data.categories : [];
 
   drawKdsGroups();
 }
@@ -2617,7 +2617,7 @@ function drawKdsGroups() {
       info,
 
       action(
-        'Editar',
+        'Editarar',
         () =>
           openKdsGroupDialog(
             group.id,
@@ -2692,7 +2692,7 @@ function openKdsGroupDialog(groupId) {
 
   for (
     const category
-    of kdsCategories
+    of kdsCategorías
   ) {
 
     const row =
@@ -3643,7 +3643,7 @@ function drawKdsScreens() {
               }
 
 
-              clearKdsPending(
+              clearKdsPendiente(
                 saveKey,
                 card,
               );
@@ -3664,7 +3664,7 @@ function drawKdsScreens() {
           const markDirty =
             () => {
 
-              markKdsPending(
+              markKdsPendiente(
                 saveKey,
                 saveScreen,
                 card,
@@ -4017,10 +4017,10 @@ async function addKdsScreenFromDialog(event) {
   try {
     state = await api('/api/devices');
 
-    settingsSavedSnapshot =
+    settingsGuardardSnapshot =
       structuredClone(state);
     try {
-      await loadPrintingCategories();
+      await loadPrintingCategorías();
     } catch (error) {
       console.warn(
         'No se pudieron cargar las categorías de impresión:',
@@ -4392,7 +4392,7 @@ function applyKdsRulePreset() {
   const showVariant =
     $('kds-rule-show-variant');
 
-  const showModifiers =
+  const showModificadores =
     $('kds-rule-show-modifiers');
 
   const showNotes =
@@ -4430,7 +4430,7 @@ function applyKdsRulePreset() {
     showVariant.checked =
       true;
 
-    showModifiers.checked =
+    showModificadores.checked =
       true;
 
     showNotes.checked =
@@ -4461,7 +4461,7 @@ function applyKdsRulePreset() {
     showVariant.checked =
       false;
 
-    showModifiers.checked =
+    showModificadores.checked =
       false;
 
     showNotes.checked =
@@ -4508,7 +4508,7 @@ function applyKdsRulePreset() {
     showVariant.checked =
       false;
 
-    showModifiers.checked =
+    showModificadores.checked =
       false;
 
     showNotes.checked =
@@ -4791,11 +4791,11 @@ if ($('kds-save-all')) {
 
   $('kds-save-all').onclick =
     () =>
-      saveAllKdsPending();
+      saveAllKdsPendiente();
 }
 
 
-updateKdsSaveCenter();
+updateKdsGuardarCenter();
 $('kds-add-form')?.addEventListener('submit', async (event) => {
   try {
     await addKdsScreenFromDialog(event);

@@ -73,7 +73,7 @@ async function initializeModules() {
         el('span', 'chevron_right', 'material-icons-round settings-chevron'),
       );
       card.onclick = () =>
-        openSettingsView(viewId, moduleNames[module], 'Preferencias del sistema');
+        openConfiguraciónView(viewId, moduleNames[module], 'Preferencias del sistema');
       document.querySelector('.settings-grid').append(card);
       SETTINGS_META[viewId] = { title: moduleNames[module], subtitle: 'Preferencias del sistema' };
     }
@@ -189,7 +189,7 @@ async function initializeModules() {
   await refreshOverview().catch((e) =>
     notice('Configuración cargada. No se pudo consultar el estado: ' + e.message, true),
   );
-  openSettingsFromHash();
+  openConfiguraciónFromHash();
 }
 async function refreshOverview() {
   const data = await api('/api/devices/overview');

@@ -45,7 +45,7 @@
         <button
           id="settings-back"
           class="icon-btn settings-back-btn"
-          onclick="openSettingsHome()"
+          onclick="openConfiguraciónHome()"
           aria-label="Volver"
           style="display: none"
         >
@@ -108,7 +108,7 @@
             <button
               class="settings-menu-card"
               onclick="
-                openSettingsView('restaurant', 'Tu restaurante', 'Información general del negocio')
+                openConfiguraciónView('restaurant', 'Tu restaurante', 'Información general del negocio')
               "
             >
               <div class="settings-card-icon">
@@ -127,7 +127,7 @@
             <button
               class="settings-menu-card"
               onclick="
-                openSettingsView('printers', 'Impresoras', 'Tickets, comandas y cajón de dinero')
+                openConfiguraciónView('printers', 'Impresoras', 'Tickets, comandas y cajón de dinero')
               "
             >
               <div class="settings-card-icon">
@@ -146,7 +146,7 @@
             <button
               class="settings-menu-card"
               onclick="
-                openSettingsView(
+                openConfiguraciónView(
                   'kds',
                   'Pantallas de cocina',
                   'Pase · Cocina y grupos de preparación',
@@ -169,7 +169,7 @@
             <button
               class="settings-menu-card"
               onclick="
-                openSettingsView('biometric', 'Lector biométrico', 'Huella, checador y seguridad')
+                openConfiguraciónView('biometric', 'Lector biométrico', 'Huella, checador y seguridad')
               "
             >
               <div class="settings-card-icon">
@@ -187,7 +187,7 @@
 
             <button
               class="settings-menu-card"
-              onclick="openSettingsView('whatsapp', 'WhatsApp', 'Pedidos y atención automática')"
+              onclick="openConfiguraciónView('whatsapp', 'WhatsApp', 'Pedidos y atención automática')"
             >
               <div class="settings-card-icon">
                 <span class="material-icons-round"> chat </span>
@@ -206,7 +206,7 @@
             <!-- MP6_POINT_SETTINGS_CARD_V1 -->
             <button
               class="settings-menu-card"
-              onclick="openSettingsView(
+              onclick="openConfiguraciónView(
                 'mercadopago',
                 'Mercado Pago Point',
                 'Terminales, permisos y diagnóstico'
@@ -239,7 +239,7 @@
             <button
               class="settings-menu-card"
               onclick="
-                openSettingsView(
+                openConfiguraciónView(
                   'incoming',
                   'Pedidos por aceptar',
                   'Pedidos recibidos desde WhatsApp',
@@ -262,7 +262,7 @@
             <button
               class="settings-menu-card"
               onclick="
-                openSettingsView(
+                openConfiguraciónView(
                   'printqueue',
                   'Cola de impresión',
                   'Estado de tickets y trabajos pendientes',
@@ -284,7 +284,7 @@
 
             <button
               class="settings-menu-card"
-              onclick="openSettingsView('audit', 'Actividad', 'Registro de cambios y eventos')"
+              onclick="openConfiguraciónView('audit', 'Actividad', 'Registro de cambios y eventos')"
             >
               <div class="settings-card-icon">
                 <span class="material-icons-round"> history </span>
@@ -1314,7 +1314,7 @@
                 Instrucciones de transferencia
                 <textarea id="bot-transfer" rows="4"></textarea>
               </label>
-              <div class="settings-info-box" style="grid-column:1/-1"><span class="material-icons-round">smart_toy</span><div><strong>IA automática</strong><span>Gemini y OpenAI funcionan con respaldo automático. Las claves se administran en el Centro de WhatsApp; no necesitas elegir proveedor ni modelo.</span><div style="margin-top:10px"><a class="settings-secondary-btn" href="/whatsapp.html" style="display:inline-flex;text-decoration:none">Abrir WhatsApp · CRM e inteligencia</a></div></div></div>
+              <div class="settings-info-box" style="grid-column:1/-1"><span class="material-icons-round">smart_toy</span><div><strong>IA automática</strong><span>Gemini y AbiertaAI funcionan con respaldo automático. Las claves se administran en el Centro de WhatsApp; no necesitas elegir proveedor ni modelo.</span><div style="margin-top:10px"><a class="settings-secondary-btn" href="/whatsapp.html" style="display:inline-flex;text-decoration:none">Abrir WhatsApp · CRM e inteligencia</a></div></div></div>
               <label class="settings-switch-row" style="grid-column:1/-1"><div><strong>Transcribir notas de voz</strong><span>Convierte audios de clientes a texto cuando hay un proveedor de IA disponible.</span></div><input id="bot-voice" type="checkbox"></label>
               <label class="settings-switch-row" style="grid-column:1/-1"><div><strong>Asistencia inteligente</strong><span>Usa IA sólo para comprender lenguaje natural.</span></div><input id="bot-ai-enabled" type="checkbox"></label>
               <label class="settings-switch-row" style="grid-column:1/-1"><div><strong>Continuar si la IA falla</strong><span>Conserva menú, carrito, pedidos y atención humana aunque ambos proveedores fallen.</span></div><input id="bot-ai-fallback" type="checkbox"></label>
@@ -1867,7 +1867,7 @@
               id="kds-rule-cancel"
               class="settings-secondary-btn"
             >
-              Cancelar
+              Cancelarar
             </button>
 
 
@@ -1903,7 +1903,7 @@
 
       <div>
         <h2 id="kds-group-dialog-title">
-          Editar grupo
+          Editarar grupo
         </h2>
 
         <p class="muted">
@@ -2005,7 +2005,7 @@
         id="kds-group-cancel"
         class="settings-secondary-btn"
       >
-        Cancelar
+        Cancelarar
       </button>
 
       <button
@@ -2064,7 +2064,7 @@
 </div>
         </div>
         <div class="toolbar" style="justify-content:flex-end;margin-top:18px">
-          <button type="button" id="kds-add-cancel" class="settings-secondary-btn">Cancelar</button>
+          <button type="button" id="kds-add-cancel" class="settings-secondary-btn">Cancelarar</button>
           <button type="submit" class="settings-primary-btn"><span class="material-icons-round">add</span>Agregar pantalla</button>
         </div>
       </form>
@@ -2135,7 +2135,7 @@
         },
       };
 
-      function openSettingsHome(push = true) {
+      function openConfiguraciónHome(push = true) {
         document
           .querySelectorAll('.settings-view')
           .forEach((view) => view.classList.remove('active'));
@@ -2158,7 +2158,7 @@
         });
       }
 
-      function openSettingsView(id, title, subtitle, push = true) {
+      function openConfiguraciónView(id, title, subtitle, push = true) {
         const target = document.querySelector(`[data-settings-view="${id}"]`);
 
         if (!target) {
@@ -2193,21 +2193,21 @@
         });
       }
 
-      function openSettingsFromHash() {
+      function openConfiguraciónFromHash() {
         const id = location.hash.replace('#', '').trim();
 
         if (id && SETTINGS_META[id]) {
-          openSettingsView(id, SETTINGS_META[id].title, SETTINGS_META[id].subtitle, false);
+          openConfiguraciónView(id, SETTINGS_META[id].title, SETTINGS_META[id].subtitle, false);
 
           return;
         }
 
-        openSettingsHome(false);
+        openConfiguraciónHome(false);
       }
 
-      window.addEventListener('hashchange', openSettingsFromHash);
+      window.addEventListener('hashchange', openConfiguraciónFromHash);
 
-      document.addEventListener('DOMContentLoaded', openSettingsFromHash);
+      document.addEventListener('DOMContentLoaded', openConfiguraciónFromHash);
     </script>
   </body>
 </html>

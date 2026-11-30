@@ -422,7 +422,7 @@
             class="md-btn md-btn-outlined"
             onclick="document.getElementById('modal-prod').style.display = 'none'"
           >
-            Cancelar
+            Cancelarar
           </button>
         </div>
       </div>
@@ -481,7 +481,7 @@
             class="md-btn md-btn-outlined"
             onclick="document.getElementById('modal-cat').style.display = 'none'"
           >
-            Cancelar
+            Cancelarar
           </button>
         </div>
       </div>
@@ -553,7 +553,7 @@
             class="md-btn md-btn-outlined"
             onclick="document.getElementById('modal-grupo-mod-completo').style.display = 'none'"
           >
-            Cancelar
+            Cancelarar
           </button>
         </div>
       </div>
@@ -624,7 +624,7 @@
             class="md-btn md-btn-outlined"
             onclick="document.getElementById('modal-desc').style.display = 'none'"
           >
-            Cancelar
+            Cancelarar
           </button>
         </div>
       </div>
@@ -680,7 +680,7 @@
             class="md-btn md-btn-outlined"
             onclick="document.getElementById('modal-insumo').style.display = 'none'"
           >
-            Cancelar
+            Cancelarar
           </button>
         </div>
       </div>
@@ -777,7 +777,7 @@
                 ${estaDisponible ? 'Disponible' : 'Agotado'}
               </button>
 
-              <button class="cat-btn" style="padding:4px 10px; font-size:0.8rem;" onclick="abrirModalProducto(${p.id})">Editar</button>
+              <button class="cat-btn" style="padding:4px 10px; font-size:0.8rem;" onclick="abrirModalProducto(${p.id})">Editarar</button>
               <button class="icon-btn" style="color:#F2B8B5; padding:2px;" onclick="eliminarProducto(${p.id})"><span class="material-icons-round" style="font-size:18px;">delete</span></button>
             </div>
           </div>
@@ -834,7 +834,7 @@
                 <span style="font-size:0.75rem; color:#888;">(${conteo} artículos)</span>
               </div>
               <div style="display:flex; gap:6px;">
-                <button class="cat-btn" style="padding:4px 10px; font-size:0.8rem;" onclick="abrirModalEditarCategoria(${c.id})">Editar</button>
+                <button class="cat-btn" style="padding:4px 10px; font-size:0.8rem;" onclick="abrirModalEditararCategoria(${c.id})">Editarar</button>
                 <button class="icon-btn" style="color:#F2B8B5;" onclick="eliminarCategoria(${c.id})"><span class="material-icons-round">delete</span></button>
               </div>
             </div>
@@ -877,7 +877,7 @@
                   ${g.obligatorio ? '<span class="cat-btn" style="background:#E53935; color:#fff; padding:2px 6px; font-size:0.7rem; margin-left:6px;">Obligatorio</span>' : ''}
                 </div>
                 <div style="display:flex; gap:6px;">
-                  <button class="cat-btn" style="padding:3px 8px; font-size:0.75rem;" onclick="abrirModalEditarGrupoMod(${g.id})">Editar</button>
+                  <button class="cat-btn" style="padding:3px 8px; font-size:0.75rem;" onclick="abrirModalEditararGrupoMod(${g.id})">Editarar</button>
                   <button class="icon-btn" style="color:#F2B8B5; padding:2px;" onclick="eliminarGrupoMod(${g.id})"><span class="material-icons-round">delete</span></button>
                 </div>
               </div>
@@ -942,7 +942,7 @@
               <div style="display:flex; align-items:center; gap:14px;">
                 <span style="color:#6DD58C; font-weight:900; font-size:1.1rem;">${i.stock_actual} ${i.unidad_medida}</span>
                 <div style="display:flex; gap:4px;">
-                  <button class="cat-btn" style="padding:4px 10px; font-size:0.8rem;" onclick="abrirModalEditarInsumo(${i.id})">Editar</button>
+                  <button class="cat-btn" style="padding:4px 10px; font-size:0.8rem;" onclick="abrirModalEditararInsumo(${i.id})">Editarar</button>
                   <button class="icon-btn" style="color:#F2B8B5; padding:2px;" onclick="eliminarInsumo(${i.id})"><span class="material-icons-round">delete</span></button>
                 </div>
               </div>
@@ -1203,12 +1203,12 @@
         document.getElementById('modal-cat').style.display = 'flex';
       }
 
-      async function abrirModalEditarCategoria(id) {
+      async function abrirModalEditararCategoria(id) {
         const res = await fetch(`/api/items/categorias/${id}`);
         if (!res.ok) return alert('No se encontró la categoría');
         const c = await res.json();
 
-        document.getElementById('modal-cat-titulo').innerText = 'Editar Categoría';
+        document.getElementById('modal-cat-titulo').innerText = 'Editarar Categoría';
         document.getElementById('cat-edit-id').value = c.id;
         document.getElementById('cat-nombre-input').value = c.nombre;
         document.getElementById('cat-color-picker').value = c.color || '#1E88E5';
@@ -1263,10 +1263,10 @@
         document.getElementById('modal-grupo-mod-completo').style.display = 'flex';
       }
 
-      async function abrirModalEditarGrupoMod(id) {
+      async function abrirModalEditararGrupoMod(id) {
         const res = await fetch(`/api/items/modificadores/grupos/${id}`);
         const g = await res.json();
-        document.getElementById('modal-gmod-titulo').innerText = 'Editar Grupo de Modificadores';
+        document.getElementById('modal-gmod-titulo').innerText = 'Editarar Grupo de Modificadores';
         document.getElementById('gmod-edit-id').value = g.id;
         document.getElementById('gmod-c-nombre').value = g.nombre;
         document.getElementById('gmod-c-obligatorio').checked = g.obligatorio === 1;
@@ -1422,7 +1422,7 @@
         document.getElementById('modal-insumo').style.display = 'flex';
       }
 
-      async function abrirModalEditarInsumo(id) {
+      async function abrirModalEditararInsumo(id) {
         const res = await fetch(`/api/items/insumos/${id}`);
         const ins = await res.json();
         document.getElementById('modal-ins-titulo').innerText = 'Modificar Insumo';
@@ -1471,7 +1471,7 @@
         const body=document.getElementById('tabla-disponibilidad-body'); if(!body)return;
         const q=(document.getElementById('buscar-disponibilidad')?.value||'').trim().toLowerCase();
         const lista=productosCache.filter(p=>!q||String(p.nombre||'').toLowerCase().includes(q));
-        body.innerHTML=lista.length?lista.map(p=>`<tr><td><b>${p.nombre}</b></td><td style="text-align:center">${Number(p.disponible_comedor)?'✓':'—'}</td><td style="text-align:center">${Number(p.disponible_para_llevar)?'✓':'—'}</td><td style="text-align:center">${Number(p.disponible_delivery)?'✓':'—'}</td><td style="text-align:center">${(p.variantes||[]).length||'—'}</td><td style="text-align:right"><button class="cat-btn" onclick="abrirModalDisponibilidad(${Number(p.id)})">Editar</button></td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center">Sin resultados</td></tr>';
+        body.innerHTML=lista.length?lista.map(p=>`<tr><td><b>${p.nombre}</b></td><td style="text-align:center">${Number(p.disponible_comedor)?'✓':'—'}</td><td style="text-align:center">${Number(p.disponible_para_llevar)?'✓':'—'}</td><td style="text-align:center">${Number(p.disponible_delivery)?'✓':'—'}</td><td style="text-align:center">${(p.variantes||[]).length||'—'}</td><td style="text-align:right"><button class="cat-btn" onclick="abrirModalDisponibilidad(${Number(p.id)})">Editarar</button></td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center">Sin resultados</td></tr>';
       }
       function dispSelect(k,label,value){
         const v=value==null?'inherit':(Number(value)?'yes':'no');

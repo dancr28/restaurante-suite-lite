@@ -21,7 +21,7 @@ function showToast(mensaje, tipo = 'info') {
   setTimeout(() => {
     toast.classList.remove('show');
     setTimeout(() => toast.remove(), 300);
-  }, window.restaurantSettings?.ui.toastMs ?? 3200);
+  }, window.restaurantConfiguración?.ui.toastMs ?? 3200);
 }
 
 // Teclado Numérico (Numpad) Táctil

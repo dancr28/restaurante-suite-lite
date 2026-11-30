@@ -3,7 +3,7 @@
     .then(async (response) => {
       if (!response.ok) throw Error('No se pudo cargar la configuración');
       const cfg = await response.json();
-      window.restaurantSettings = cfg;
+      window.restaurantConfiguración = cfg;
       const apply = () => {
         document.documentElement.dataset.theme = cfg.ui.theme;
         document.documentElement.dataset.density = cfg.ui.density;
@@ -28,8 +28,8 @@
       return null;
     });
   window.restaurantMoney = (value) =>
-    new Intl.NumberFormat(window.restaurantSettings?.business.locale || 'es-MX', {
+    new Intl.NumberFormat(window.restaurantConfiguración?.business.locale || 'es-MX', {
       style: 'currency',
-      currency: window.restaurantSettings?.business.currency || 'MXN',
+      currency: window.restaurantConfiguración?.business.currency || 'MXN',
     }).format(Number(value) || 0);
 })();

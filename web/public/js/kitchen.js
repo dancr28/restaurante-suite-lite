@@ -116,7 +116,7 @@ async function load() {
     o.value = s.id;
     $('screen').append(o);
   }
-  const wanted = new URLSearchParams(location.search).get('screen');
+  const wanted = new URLBuscarParams(location.search).get('screen');
   if (screens.some((s) => s.id === wanted)) $('screen').value = wanted;
   $('screen').onchange = load;
   await load();
@@ -127,5 +127,5 @@ async function load() {
     audio.textContent = 'Audio activado';
   };
   $('connection').after(audio);
-  setInterval(load, window.restaurantSettings?.kds.pollMs ?? 4000);
+  setInterval(load, window.restaurantConfiguración?.kds.pollMs ?? 4000);
 })();

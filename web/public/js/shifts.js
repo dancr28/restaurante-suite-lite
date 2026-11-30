@@ -1,7 +1,7 @@
-// Control de Turnos de Caja (Shifts)
+// Control de Turnos de Caja (Turnos)
 async function abrirModuloTurnoCaja() {
   await window.restaurantReady;
-  if (!window.restaurantSettings?.permissions.shifts)
+  if (!window.restaurantConfiguración?.permissions.shifts)
     return alert('Tu rol no puede administrar la caja');
   const res = await fetch('/api/shifts/estado-actual');
   const data = await res.json();
@@ -91,7 +91,7 @@ async function registrarMovimientoEfectivo(tipo) {
 
 async function cerrarTurnoCajaAction() {
   await window.restaurantReady;
-  if (!window.restaurantSettings?.permissions.shifts)
+  if (!window.restaurantConfiguración?.permissions.shifts)
     return alert('Tu rol no puede administrar la caja');
   const real = prompt('Efectivo real contado en caja:');
   if (real === null || isNaN(real)) return;

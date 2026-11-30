@@ -47,9 +47,9 @@
     },
     {
       key:
-        'pointCancel',
+        'pointCancelar',
       label:
-        'Cancelar cobro Point pendiente',
+        'Cancelarar cobro Point pendiente',
       help:
         'Permite cancelar una operación Point que todavía no terminó.'
     },

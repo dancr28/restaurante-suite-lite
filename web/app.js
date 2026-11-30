@@ -10,6 +10,13 @@ app.get('/', (req, res) => {
   res.redirect('/pos.html');
 });
 
+app.get('/admin.html', (req, res) => res.redirect('/historial.html'));
+app.get('/receipts.html', (req, res) => res.redirect('/historial.html'));
+app.get('/recibos.html', (req, res) => res.redirect('/historial.html'));
+app.get('/dashboard.html', (req, res) => res.redirect('/historial.html'));
+app.get('/shifts.html', (req, res) => res.redirect('/pos.html'));
+
+
 // Carga de Rutas Principales del Punto de Venta
 app.use('/api/pos', require('./routes/pos.routes'));
 app.use('/api/items', require('./routes/items.routes'));
