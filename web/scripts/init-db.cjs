@@ -3,8 +3,8 @@ const fs = require('node:fs'),
   config = require('../config/env');
 const { hashPin } = require('../lib/pin');
 async function main() {
-  if (config.db.database !== 'restaurante_lab')
-    throw new Error('Inicialización limitada a restaurante_lab');
+  if (config.db.database !== 'restaurante_lite_db')
+    throw new Error('Inicialización limitada a restaurante_lite_db');
   const conn = await mysql.createConnection({ ...config.db, multipleStatements: true });
   try {
     const [tables] = await conn.query('SHOW TABLES');

@@ -15,10 +15,10 @@ const config =
 
   if (
     config.db.database !==
-    'restaurante_lab'
+    'restaurante_lite_db'
   ) {
     throw Error(
-      'Sólo se migra restaurante_lab'
+      'Sólo se migra restaurante_lite_db'
     );
   }
 

@@ -1,6 +1,5 @@
 FROM node:24-bookworm-slim
 
-# IMAGE_FONT_RUNTIME_V14
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
        fontconfig \
@@ -11,7 +10,7 @@ RUN apt-get update \
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
+RUN npm install --omit=dev && npm cache clean --force
 
 COPY --chown=node:node . .
 
@@ -19,6 +18,5 @@ RUN chown node:node /app
 
 USER node
 
-EXPOSE 3085
+EXPOSE 3001
 CMD ["node", "server.js"]
-

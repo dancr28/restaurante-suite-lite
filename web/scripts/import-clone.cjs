@@ -3,7 +3,7 @@ const mysql = require('mysql2/promise'),
   config = require('../config/env'),
   fs = require('node:fs'),
   { hashPin } = require('../lib/pin');
-const sourceName = process.env.SOURCE_DB || 'restaurante_snapshot_lab';
+const sourceName = process.env.SOURCE_DB || 'restaurante_lite_snapshot';
 const apply = process.argv.includes('--apply');
 const required = {
   usuarios: ['id', 'nombre', 'rol', 'pin', 'activo'],
@@ -17,9 +17,9 @@ const aliases = {
   productos: { modalidad_venta: 'tipo_venta', stock_minimo: 'stock_seguridad' },
 };
 async function main() {
-  if (config.db.database !== 'restaurante_lab' || sourceName !== 'restaurante_snapshot_lab')
+  if (config.db.database !== 'restaurante_lite_db' || sourceName !== 'restaurante_lite_snapshot')
     throw Error(
-      'Se requieren restaurante_lab y restaurante_snapshot_lab. No se admite la base original.',
+      'Se requieren restaurante_lite_db y restaurante_lite_snapshot. No se admite la base original.',
     );
   const source = await mysql.createConnection({
     ...config.db,
