@@ -1,16 +1,36 @@
 {
-  "name": "restaurante-suite-lite",
-  "version": "1.0.0",
-  "description": "Sistema Punto de Venta (POS) ligero con impresion termica ESC/POS",
+  "name": "restaurante-ops",
+  "version": "3.0.0-lab",
+  "description": "Copia aislada de restaurante-ops para validación",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "migrate": "node scripts/migrate.cjs"
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check.cjs",
+    "setup": "node scripts/setup.cjs",
+    "db:init": "node scripts/init-db.cjs",
+    "db:check": "node scripts/check-db.cjs",
+    "test:integration": "node scripts/integration.cjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:migrate": "node scripts/migrate.cjs",
+    "db:import": "node scripts/import-clone.cjs",
+    "test:integration:v3": "node scripts/integration-v3.cjs"
   },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
   "dependencies": {
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2",
-    "mysql2": "^3.11.0"
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mysql2": "^3.24.2",
+    "sharp": "^0.35.4",
+    "ws": "^8.18.3"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "devDependencies": {
+    "prettier": "3.9.8"
   }
 }
