@@ -10,6 +10,14 @@ app.get('/', (req, res) => {
   res.redirect('/pos.html');
 });
 
+app.get('/api/devices', (req, res) => res.json([]));
+app.get('/api/devices/*', (req, res) => res.json([]));
+app.get('/api/wearables*', (req, res) => res.json([]));
+app.get('/api/mercadopago*', (req, res) => res.json([]));
+app.get('/api/whatsapp*', (req, res) => res.json([]));
+app.get('/api/kds*', (req, res) => res.json([]));
+
+
 app.get('/admin.html', (req, res) => res.redirect('/historial.html'));
 app.get('/receipts.html', (req, res) => res.redirect('/historial.html'));
 app.get('/recibos.html', (req, res) => res.redirect('/historial.html'));

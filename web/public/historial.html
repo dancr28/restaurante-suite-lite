@@ -1,211 +1,106 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <script src="/js/session.js"></script>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-    />
-    <title>Historial de Asistencias - Gerencia</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
-    <link rel="stylesheet" href="css/style.css" />
-    <style>
-      .hist-container {
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 16px;
-      }
-      .filter-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        margin-bottom: 12px;
-      }
-      @media (max-width: 600px) {
-        .filter-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-      .hist-card {
-        background: var(--md-surface-variant);
-        border-radius: var(--md-radius-md);
-        padding: 14px;
-        margin-bottom: 10px;
-        border: 1px solid var(--md-outline);
-      }
-      .badge {
-        padding: 4px 8px;
-        border-radius: 8px;
-        font-size: 0.7rem;
-        font-weight: 600;
-      }
-      .badge-ok {
-        background: var(--md-success-bg);
-        color: var(--md-success);
-      }
-      .badge-err {
-        background: var(--md-danger-bg);
-        color: var(--md-danger);
-      }
-    </style>
-    <link rel="stylesheet" href="/css/runtime-settings.css?v=4" />
-    <script src="/js/runtime-settings.js?v=4" defer></script>
-  </head>
-  <body>
-    <div class="hist-container">
-      <!-- Encabezado -->
-      <div
-        class="md-card"
-        style="display: flex; justify-content: space-between; align-items: center"
-      >
-        <div>
-          <h2 style="margin: 0; font-size: 1.25rem">Historial de Asistencias</h2>
-          <span style="color: var(--md-text-muted); font-size: 0.8rem"
-            >Control de retardos y horas</span
-          >
-        </div>
-        <a
-          href="/historial.html"
-          class="md-btn md-btn-outlined"
-          style="width: auto; padding: 6px 12px; margin: 0; font-size: 0.8rem"
-          >Volver al Panel</a
-        >
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recibos e Historial de Ventas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body style="overflow-y:auto;">
+
+  <div class="top-bar">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <button class="icon-btn" onclick="toggleSidebarGlobal()"><span class="material-icons-round">menu</span></button>
+      <span style="font-weight:700; font-size:1rem; color:#A8C7FA;">RECIBOS E HISTORIAL DE VENTAS</span>
+    </div>
+    <button class="cat-btn" onclick="cargarRecibos()">Actualizar</button>
+  </div>
+
+  <div style="max-width:1100px; margin:16px auto; padding:0 16px; display:grid; grid-template-columns:1.3fr 1fr; gap:16px;">
+    <div style="background:#1e1f24; border:1px solid #333; border-radius:12px; padding:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:1rem;">Tickets Cobrados</h3>
+        <input type="text" id="buscar-recibo" class="input-field" style="width:220px; margin:0;" placeholder="Buscar mesa o folio..." oninput="filtrarRecibos()">
       </div>
-
-      <!-- Filtros de Búsqueda -->
-      <div class="md-card">
-        <h3 style="margin-top: 0; font-size: 1rem">Filtros de Búsqueda</h3>
-        <div class="filter-grid">
-          <div>
-            <label style="font-size: 0.75rem; color: var(--md-text-muted)">Desde:</label>
-            <input type="date" id="filtro-desde" class="input-field" style="margin-bottom: 0" />
-          </div>
-          <div>
-            <label style="font-size: 0.75rem; color: var(--md-text-muted)">Hasta:</label>
-            <input type="date" id="filtro-hasta" class="input-field" style="margin-bottom: 0" />
-          </div>
-        </div>
-
-        <label style="font-size: 0.75rem; color: var(--md-text-muted)">Empleado:</label>
-        <select id="filtro-emp" class="input-field">
-          <option value="">Todos los empleados</option>
-        </select>
-
-        <div style="display: flex; gap: 10px; margin-top: 8px">
-          <button class="md-btn md-btn-primary" onclick="consultarHistorial()">
-            <span class="material-icons-round">search</span>
-            Filtrar
-          </button>
-          <button class="md-btn md-btn-outlined" onclick="exportarCSV()" style="margin-top: 0">
-            <span class="material-icons-round">file_download</span>
-            Exportar Excel (.CSV)
-          </button>
-        </div>
-      </div>
-
-      <!-- Lista de Resultados -->
-      <div class="md-card">
-        <h3 style="margin-top: 0; font-size: 1rem">Registros Encontrados</h3>
-        <div id="lista-historial">Cargando registros...</div>
-      </div>
+      <div id="lista-recibos" style="display:flex; flex-direction:column; gap:8px; max-height:70vh; overflow-y:auto;"></div>
     </div>
 
-    <script>
-      let registrosActuales = [];
+    <div style="background:#1e1f24; border:1px solid #333; border-radius:12px; padding:16px;">
+      <h3 style="margin:0 0 12px 0; font-size:1rem;">Detalle del Ticket</h3>
+      <div id="detalle-ticket-box" style="background:#121316; border:1px solid #2b2d36; border-radius:8px; padding:16px; font-family:monospace; font-size:0.88rem; color:#e2e8f0; min-height:260px;">
+        Selecciona un recibo de la lista para ver su detalle.
+      </div>
+    </div>
+  </div>
 
-      // Validar sesión de Dann
-      const adminSession = JSON.parse(sessionStorage.getItem('admin_session') || 'null');
-      if (!adminSession) {
-        window.location.href = '/historial.html';
+  <script src="/js/sidebar.js"></script>
+  <script>
+    let recibosCache = [];
+
+    async function cargarRecibos() {
+      const cont = document.getElementById('lista-recibos');
+      cont.innerHTML = '<div style="color:#888; padding:12px;">Cargando recibos...</div>';
+      try {
+        const res = await fetch('/api/receipts');
+        const data = await res.json();
+        recibosCache = Array.isArray(data) ? data : (data.receipts || data.recibos || []);
+        renderRecibos(recibosCache);
+      } catch (e) {
+        cont.innerHTML = '<div style="color:#F2B8B5; padding:12px;">No se pudieron cargar los recibos.</div>';
       }
+    }
 
-      async function inicializar() {
-        // 1. Cargar selector de empleados
-        const resEmp = await fetch('/api/admin/empleados');
-        const empleados = await resEmp.json();
-        const select = document.getElementById('filtro-emp');
-        empleados.forEach((e) => {
-          select.innerHTML += `<option value="${e.id}">${e.nombre} (${e.puesto})</option>`;
-        });
+    function filtrarRecibos() {
+      const q = document.getElementById('buscar-recibo').value.toLowerCase().trim();
+      if (!q) return renderRecibos(recibosCache);
+      renderRecibos(recibosCache.filter(r =>
+        String(r.id).includes(q) || (r.mesa_numero && r.mesa_numero.toLowerCase().includes(q))
+      ));
+    }
 
-        // 2. Consulta inicial
-        consultarHistorial();
+    function renderRecibos(lista) {
+      const cont = document.getElementById('lista-recibos');
+      if (!lista.length) {
+        cont.innerHTML = '<div style="color:#888; padding:20px; text-align:center;">Aún no hay ventas cobradas registradas.</div>';
+        return;
       }
-
-      async function consultarHistorial() {
-        const desde = document.getElementById('filtro-desde').value;
-        const hasta = document.getElementById('filtro-hasta').value;
-        const empId = document.getElementById('filtro-emp').value;
-
-        let url = `/api/admin/historial?`;
-        if (desde) url += `desde=${desde}&`;
-        if (hasta) url += `hasta=${hasta}&`;
-        if (empId) url += `usuario_id=${empId}&`;
-
-        const res = await fetch(url);
-        registrosActuales = await res.json();
-        const cont = document.getElementById('lista-historial');
-        cont.innerHTML = '';
-
-        if (registrosActuales.length === 0) {
-          cont.innerHTML =
-            '<p style="color:var(--md-text-muted); font-size:0.85rem;">No se encontraron asistencias con esos filtros.</p>';
-          return;
-        }
-
-        registrosActuales.forEach((r) => {
-          let estadoBadge = `<span class="badge badge-ok">A tiempo</span>`;
-          if (r.minutos_retraso > 0) {
-            estadoBadge = `<span class="badge badge-err">+${r.minutos_retraso} min retardo</span>`;
-          }
-
-          const item = document.createElement('div');
-          item.className = 'hist-card';
-          item.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong>${r.nombre}</strong>
-            ${estadoBadge}
+      cont.innerHTML = lista.map((r, idx) => `
+        <div onclick="verDetalle(${idx})" style="background:#25262c; border:1px solid #383a42; border-radius:10px; padding:12px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <strong style="color:#A8C7FA;">Folio #${r.id}</strong> • <span>${r.mesa_numero || 'Mostrador'}</span>
+            <div style="font-size:0.78rem; color:#aaa; margin-top:4px;">${r.metodo_pago ? r.metodo_pago.toUpperCase() : 'EFECTIVO'} • ${r.created_at || ''}</div>
           </div>
-          <div style="font-size:0.8rem; color:var(--md-text-muted); margin-top:4px;">
-            Puesto: ${r.puesto} | Fecha: <strong>${r.fecha}</strong>
-          </div>
-          <div style="font-size:0.85rem; margin-top:6px;">
-            Entrada: <strong>${r.hora_entrada}</strong> | Salida: <strong>${r.hora_salida}</strong> | Total: <strong>${r.horas_trabajadas} hrs</strong>
-          </div>
-        `;
-          cont.appendChild(item);
-        });
-      }
+          <div style="font-weight:900; font-size:1.1rem; color:#6DD58C;">$${Number(r.total || 0).toFixed(2)}</div>
+        </div>
+      `).join('');
+    }
 
-      // Exportación directa a archivo Excel (.CSV)
-      function exportarCSV() {
-        if (registrosActuales.length === 0) return alert('No hay datos para exportar.');
+    function verDetalle(idx) {
+      const r = recibosCache[idx];
+      if (!r) return;
+      const itemsHtml = (r.items || []).map(it =>
+        `<div style="display:flex; justify-content:space-between; margin:4px 0;">
+          <span>${it.cantidad}x ${it.nombre}</span>
+          <span>$${(Number(it.cantidad) * Number(it.precio_unitario)).toFixed(2)}</span>
+        </div>`
+      ).join('') || '<div>(Sin detalle de platillos)</div>';
 
-        let csv =
-          'ID,Empleado,Puesto,Fecha,Hora Entrada,Hora Salida,Estado,Minutos Retardo,Horas Trabajadas\n';
-        registrosActuales.forEach((r) => {
-          csv += `${r.id},"${r.nombre}","${r.puesto}",${r.fecha},${r.hora_entrada},${r.hora_salida},${r.estado_entrada},${r.minutos_retraso},${r.horas_trabajadas}\n`;
-        });
+      document.getElementById('detalle-ticket-box').innerHTML = `
+        <div style="text-align:center; border-bottom:1px dashed #444; padding-bottom:8px; margin-bottom:8px;">
+          <strong>RESTAURANTE EL BUEN SAZÓN</strong><br>
+          Ticket #${r.id} • ${r.mesa_numero || 'Mostrador'}
+        </div>
+        ${itemsHtml}
+        <div style="border-top:1px dashed #444; margin-top:10px; padding-top:8px; display:flex; justify-content:space-between; font-weight:700; font-size:1rem; color:#6DD58C;">
+          <span>TOTAL:</span>
+          <span>$${Number(r.total || 0).toFixed(2)}</span>
+        </div>
+      `;
+    }
 
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const enlace = document.createElement('a');
-        enlace.setAttribute('href', url);
-        enlace.setAttribute(
-          'download',
-          `asistencias_restaurante_${new Date().toISOString().slice(0, 10)}.csv`,
-        );
-        document.body.appendChild(enlace);
-        enlace.click();
-        document.body.removeChild(enlace);
-      }
-
-      inicializar();
-    </script>
-  </body>
+    cargarRecibos();
+  </script>
+</body>
 </html>

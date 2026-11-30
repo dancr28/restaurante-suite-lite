@@ -1,55 +1,53 @@
 (function () {
-  const path = window.location.pathname;
-  const links = [
-    { href: '/pos.html', icon: 'point_of_sale', label: 'Punto de Venta (POS)' },
-    { href: '/items.html', icon: 'restaurant_menu', label: 'Catálogo y Platillos' },
-    { href: '/historial.html', icon: 'receipt_long', label: 'Historial de Recibos' },
-    { href: '/settings.html', icon: 'settings', label: 'Configuración e Impresión' }
-  ];
+  let sesion = JSON.parse(localStorage.getItem('empleado_sesion') || sessionStorage.getItem('admin_session') || 'null');
+  if (!sesion) {
+    sesion = { id: 1, nombre: 'Administrador', rol: 'admin' };
+    localStorage.setItem('empleado_sesion', JSON.stringify(sesion));
+  }
 
-  const overlay = document.createElement('div');
-  overlay.id = 'global-sidebar-backdrop';
-  overlay.style.cssText = 'display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:9998;';
-  overlay.onclick = () => toggleSidebarGlobal(false);
+  const currentPath = window.location.pathname;
 
-  const aside = document.createElement('aside');
-  aside.id = 'global-sidebar-drawer';
-  aside.style.cssText = 'position:fixed; top:0; left:-270px; width:260px; height:100vh; background:#16171d; border-right:1px solid #2b2d38; z-index:9999; transition:left 0.22s ease; display:flex; flex-direction:column; padding:16px; box-sizing:border-box;';
-
-  const navHtml = links.map(l => {
-    const active = path.endsWith(l.href);
-    return `
-      <a href="${l.href}" style="display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:10px; text-decoration:none; margin-bottom:6px; font-weight:600; font-size:0.92rem; color:${active ? '#0d1117' : '#e2e8f0'}; background:${active ? '#A8C7FA' : 'transparent'};">
-        <span class="material-icons-round" style="font-size:20px;">${l.icon}</span>
-        <span>${l.label}</span>
-      </a>
-    `;
-  }).join('');
-
-  aside.innerHTML = `
-    <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:14px; border-bottom:1px solid #2b2d38; margin-bottom:14px;">
-      <div>
-        <div style="font-weight:800; color:#A8C7FA; font-size:1rem;">Restaurante Suite Lite</div>
-        <div style="font-size:0.75rem; color:#888;">Sistema POS & Impresión</div>
+  const sidebarHTML = `
+    <div class="drawer-overlay" id="drawer-overlay" onclick="toggleSidebarGlobal()"></div>
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div style="font-size:0.8rem; color:#aaa;">Operador</div>
+        <div style="font-size:1.1rem; font-weight:700;">${sesion.nombre}</div>
+        <div style="font-size:0.8rem; color:#8E8E93;">Restaurante El Buen Sazón</div>
       </div>
-      <button onclick="toggleSidebarGlobal(false)" style="background:none; border:none; color:#aaa; cursor:pointer;">
-        <span class="material-icons-round">close</span>
-      </button>
-    </div>
-    <nav style="flex:1;">${navHtml}</nav>
-    <div style="font-size:0.75rem; color:#666; border-top:1px solid #2b2d38; padding-top:10px;">
-      Versión 1.0.0 • Operación Local
+      <div class="sidebar-menu">
+        <a href="/pos.html" class="sidebar-item ${currentPath.includes('pos.html') || currentPath === '/' ? 'active' : ''}">
+          <span class="material-icons-round">shopping_bag</span> Ventas (POS)
+        </a>
+        <a href="/historial.html" class="sidebar-item ${currentPath.includes('historial.html') ? 'active' : ''}">
+          <span class="material-icons-round">receipt_long</span> Recibos / Historial
+        </a>
+        <a href="/items.html" class="sidebar-item ${currentPath.includes('items.html') ? 'active' : ''}">
+          <span class="material-icons-round">format_list_bulleted</span> Artículos / Catálogo
+        </a>
+        <a href="/settings.html" class="sidebar-item ${currentPath.includes('settings.html') ? 'active' : ''}">
+          <span class="material-icons-round">settings</span> Configuración
+        </a>
+      </div>
     </div>
   `;
 
   document.addEventListener('DOMContentLoaded', () => {
-    document.body.appendChild(overlay);
-    document.body.appendChild(aside);
+    const existingSidebar = document.getElementById('sidebar');
+    const existingOverlay = document.getElementById('drawer-overlay');
+    if (existingSidebar) existingSidebar.remove();
+    if (existingOverlay) existingOverlay.remove();
+
+    document.body.insertAdjacentHTML('afterbegin', sidebarHTML);
   });
 
-  window.toggleSidebarGlobal = function (force) {
-    const open = typeof force === 'boolean' ? force : aside.style.left !== '0px';
-    aside.style.left = open ? '0px' : '-270px';
-    overlay.style.display = open ? 'block' : 'none';
+  window.toggleSidebarGlobal = function () {
+    const sb = document.getElementById('sidebar');
+    const ov = document.getElementById('drawer-overlay');
+    if (sb && ov) {
+      sb.classList.toggle('open');
+      ov.classList.toggle('open');
+    }
   };
+  window.toggleSidebar = window.toggleSidebarGlobal;
 })();
