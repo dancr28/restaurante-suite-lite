@@ -184,7 +184,7 @@ async function renderCustomerTicket(kind, data, printer, business = {}) {
   const logoHeight = Number(printer.width) === 58 ? 105 : 135;
   if (data.printing?.showLogo !== false) y += logoHeight + 10;
 
-  addText(clean(business.name || 'Los Compadres').toUpperCase(), 31, {
+  addText(clean(business.name || 'Restaurante El Buen Sazón').toUpperCase(), 31, {
     x: center,
     anchor: 'middle',
     weight: 700,

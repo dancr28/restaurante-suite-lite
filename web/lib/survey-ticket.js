@@ -67,7 +67,7 @@ async function renderSurveyBuffer(payload = {}, printer = {}) {
     rect(cx - s, cy - s, size, size, 2, sw);
   };
 
-  const businessName = clean(b.name || 'Los Compadres').toUpperCase();
+  const businessName = clean(b.name || 'Restaurante El Buen Sazón').toUpperCase();
   const title = clean(b.surveyTitle || 'ENCUESTA DE SERVICIO');
   const message = clean(
     b.surveyMessage || '¿Nos podrias responder esta pequeña encuesta para mejorar nuestros servicios?'

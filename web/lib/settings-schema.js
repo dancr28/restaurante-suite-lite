@@ -8,7 +8,7 @@ const roles = ['admin', 'mesero', 'cocina', 'repartidor', 'empleado'];
 const grants = (label, value) => ({ label, type: 'roles', default: value, options: roles });
 const schema = {
   business: {
-    name: str('Nombre comercial', 'Los Compadres'),
+    name: str('Nombre comercial', 'Restaurante El Buen Sazón'),
     phone: str('Teléfono', ''),
     address: str('Dirección', ''),
     footer: str('Pie del ticket', 'Gracias por tu visita'),

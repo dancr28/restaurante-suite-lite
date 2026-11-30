@@ -1,7 +1,7 @@
 const { randomUUID } = require('node:crypto');
 const net = require('node:net');
 const defaults = {
-  business: { name: 'Los Compadres', phone: '', address: '', footer: 'Gracias por tu visita' },
+  business: { name: 'Restaurante El Buen Sazón', phone: '', address: '', footer: 'Gracias por tu visita' },
   printers: [],
   screens: [],
   biometric: {

@@ -22,11 +22,25 @@ app.use('/api/items', require('./routes/items.routes'));
 app.use('/api/settings', require('./routes/settings.routes'));
 app.use('/api/receipts', require('./routes/receipts.routes'));
 
-// Endpoints auxiliares para evitar alertas 404 en la vista de configuración
-app.get('/api/devices', (req, res) => res.json([]));
-app.get('/api/wearables', (req, res) => res.json([]));
-app.get('/api/mercadopago/status', (req, res) => res.json({ connected: false }));
-app.get('/api/whatsapp/status', (req, res) => res.json({ connected: false }));
-app.get('/api/kds/screens', (req, res) => res.json([]));
+// Endpoints auxiliares para que settings.html y pos.html carguen sin alertas 404
+app.get('/api/runtime-settings', (req, res) => {
+  res.json({
+    business: { name: 'Restaurante El Buen Sazón', phone: '3312345678', address: 'Av. Principal #120, Centro', footer: '¡Gracias por su preferencia!' },
+    orders: { dineIn: true, takeout: true, delivery: true },
+    pos: { allowAnonymous: true, requireName: false, requirePhone: false },
+    security: {}
+  });
+});
+
+app.use('/api/devices', (req, res) => {
+  if (req.path.includes('schema')) return res.json({ fields: [], sections: [] });
+  res.json([]);
+});
+app.use('/api/wearables', (req, res) => res.json([]));
+app.use('/api/mercadopago', (req, res) => res.json({ connected: false, terminals: [] }));
+app.use('/api/whatsapp', (req, res) => res.json({ connected: false, consultations: [] }));
+app.use('/api/kds', (req, res) => res.json([]));
+app.use('/api/print-jobs', (req, res) => res.json([]));
+app.use('/api/audit', (req, res) => res.json([]));
 
 module.exports = app;

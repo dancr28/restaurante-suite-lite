@@ -225,7 +225,7 @@ async function renderShiftBuffer(data, printer, business = {}) {
    */
   y += Number(printer.width) === 58 ? 38 : 48;
 
-  addText(clean(business.name || 'Los Compadres').toUpperCase(), 31, {
+  addText(clean(business.name || 'Restaurante El Buen Sazón').toUpperCase(), 31, {
     x: center,
     anchor: 'middle',
     weight: 700,
