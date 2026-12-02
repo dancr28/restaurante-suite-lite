@@ -253,7 +253,7 @@ async function march(body, user) {
       numero = seq.ultimo_turno;
       const [created] = await conn.query(
         'INSERT INTO pedidos(mesa_numero,mesero,turno_id,numero_turno) VALUES(?,?,?,?)',
-        [body.mesa, user.nombre, shift, numero],
+        [body.mesa, (user && user.nombre) || body.mesero || 'Administrador', shift || null, numero],
       );
       id = created.insertId;
     }
@@ -279,7 +279,7 @@ async function march(body, user) {
       ...body,
       pedido_id: id,
       numero_turno: numero,
-      mesero: user.nombre,
+      mesero: (user && user.nombre) || body.mesero || 'Administrador',
       items,
       total: sum(items) / 100,
     };
