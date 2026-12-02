@@ -569,6 +569,10 @@ async function cargarDatos() {
     const res = await fetch('/api/pos/datos-iniciales');
     datosGlobales = await res.json();
     if (zonaActual === 'salon') {
+      const pSalon = document.getElementById('panel-zona-salon');
+      const pDeliv = document.getElementById('panel-zona-delivery');
+      if (pSalon) pSalon.style.display = 'block';
+      if (pDeliv) pDeliv.style.display = 'none';
       renderPlanoSalon();
     } else {
       renderPedidosEspeciales();
@@ -1394,7 +1398,7 @@ async function marcharCocina() {
       alert(`⚠️ ${err.error || 'Error al guardar comanda'}`);
     }
   } catch (err) {
-    console.error('Error enviando comanda:', err);
+    console.error('Error enviando comanda:', err); alert('Error de red al guardar comanda: ' + err.message);
   }
 }
 
