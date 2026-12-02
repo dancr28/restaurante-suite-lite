@@ -538,6 +538,9 @@ function cerrarMenuOpciones() {
 }
 
 async function verificarTurnoActivo() {
+  const overlay = document.getElementById('bloqueo-turno-pos');
+  if (overlay) overlay.style.display = 'none';
+  return true;
   try {
     const res = await fetch('/api/shifts/estado-actual');
     const data = await res.json();
@@ -821,7 +824,10 @@ function renderPedidosEspeciales() {
   });
 }
 
-function abrirComanderoMesa(nombreMesa, pedidoObj = null) {
+async function abrirComanderoMesa(nombreMesa, pedidoObj = null) {
+  if (!datosGlobales.productos || datosGlobales.productos.length === 0) {
+    await cargarDatos();
+  }
   if (pedidoObj && !puedeGestionarMesa(pedidoObj)) {
     return alert(`Mesa asignada a: ${pedidoObj.mesero}`);
   }
